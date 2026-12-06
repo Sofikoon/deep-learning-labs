@@ -1,0 +1,13 @@
+[project]
+name = "lab1-backprop"
+version = "1.0.0"
+description = "LR1: Implementation and verification of backpropagation of error"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.5",
+    "scikit-learn==1.9.1",
+    "torch==2.15.0",
+]
+
+[tool.uv]
+package = false
