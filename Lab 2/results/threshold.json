@@ -1,0 +1,14 @@
+{
+  "threshold": 0.03119400516152382,
+  "rule": "fraud if score >= threshold",
+  "cost": "C = 10*FN + FP",
+  "selected_on": "validation",
+  "validation_counts": {
+    "TP": 82,
+    "FP": 34,
+    "FN": 16,
+    "TN": 56829,
+    "C": 194
+  },
+  "n_candidates": 55942
+}
