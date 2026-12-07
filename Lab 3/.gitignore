@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+# ваги окремих запусків і чекпоінти - лише локально; у репозиторій іде тільки lab3_model.pt
+runs/*/weights.pt
+runs/*/checkpoint.pt
+# набір даних до репозиторію не додається
+seg_train/
+seg_test/
+seg_pred/
