@@ -1,0 +1,207 @@
+{
+  "run": "unfreeze_seed2",
+  "regime": "unfreeze",
+  "seed": 2,
+  "completed": true,
+  "settings": {
+    "transforms": {
+      "train": [
+        "RandomResizedCrop(size=(160, 160), scale=(0.7, 1.0), ratio=(0.75, 1.3333), interpolation=bilinear, antialias=True)",
+        "RandomHorizontalFlip(p=0.5)",
+        "ToTensor()",
+        "Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))"
+      ],
+      "validation_test": [
+        "Resize(size=(160, 160), interpolation=bilinear, max_size=None, antialias=True)",
+        "ToTensor()",
+        "Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))"
+      ],
+      "image_loading": "PIL.Image.open(...).convert('RGB')"
+    },
+    "model": {
+      "architecture": "torchvision.models.resnet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "fc": "Linear(in_features=512, out_features=6, bias=True)",
+      "trainable_modules": [
+        "layer4",
+        "fc"
+      ],
+      "eval_modules_during_training": [
+        "conv1",
+        "bn1",
+        "layer1",
+        "layer2",
+        "layer3"
+      ],
+      "total_params": 11179590,
+      "trainable_params": 8396806,
+      "batchnorm": {
+        "momentum": 0.1,
+        "eps": 1e-05
+      },
+      "optimizer": "torch.optim.AdamW",
+      "optimizer_defaults": {
+        "lr": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true
+      },
+      "optimizer_groups": [
+        {
+          "name": "fc",
+          "params": 3078,
+          "lr": 0.003,
+          "weight_decay": 0.0001
+        },
+        {
+          "name": "layer4",
+          "params": 8393728,
+          "lr": 0.0003,
+          "weight_decay": 0.0001
+        }
+      ],
+      "not_used": [
+        "lr scheduler",
+        "gradient clipping",
+        "mixed precision",
+        "label smoothing",
+        "class weights",
+        "early stopping",
+        "epoch/checkpoint selection by validation"
+      ]
+    },
+    "training_loop": {
+      "loss": "torch.nn.CrossEntropyLoss(reduction='mean')",
+      "epochs": 8,
+      "train_loader": {
+        "batch_size": 32,
+        "shuffle": true,
+        "drop_last": false,
+        "num_workers": 0,
+        "generator": null,
+        "sampler": null
+      },
+      "eval_loader": {
+        "batch_size": 64,
+        "shuffle": false,
+        "num_workers": 0
+      },
+      "steps_per_epoch": 38,
+      "total_steps": 304,
+      "epoch_loss": "sum_b L_b*|b| / 1200",
+      "metric": "macro-F1 on validation after each epoch",
+      "final_weights": "after epoch 8",
+      "dtype": "float32"
+    }
+  },
+  "split_csv_sha256": "d3a611aec41f6e335ab58287f10a443f3e0e35aa9adfefae662d48b15af567f9",
+  "git": {
+    "commit": "91592c18fd3c01004d273f48e734597a645e7279",
+    "uncommitted_code_changes": false,
+    "changed_files": []
+  },
+  "sessions": [
+    {
+      "resumed_from_epoch": 0,
+      "git": {
+        "commit": "91592c18fd3c01004d273f48e734597a645e7279",
+        "uncommitted_code_changes": false,
+        "changed_files": []
+      },
+      "started": "2026-12-07 21:36:05"
+    }
+  ],
+  "resumed": false,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-10-10.0.19043-SP0",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "device": "cpu",
+    "device_name": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "torch_num_threads": 4
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5299940253297488,
+      "val_macro_f1": 0.8777572766697072,
+      "train_time_s": 30.684802100000525,
+      "val_time_s": 27.283753600000637
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.18570218582948048,
+      "val_macro_f1": 0.9049616338482639,
+      "train_time_s": 31.880788599999505,
+      "val_time_s": 28.178593599999658
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.14864805966615677,
+      "val_macro_f1": 0.89626140684522,
+      "train_time_s": 31.29192030000013,
+      "val_time_s": 27.874339599999075
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.10632891098658244,
+      "val_macro_f1": 0.8880279497338166,
+      "train_time_s": 30.318900000000212,
+      "val_time_s": 27.329936399999497
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.10075019473830858,
+      "val_macro_f1": 0.8845822842012062,
+      "train_time_s": 31.03955440000027,
+      "val_time_s": 26.29217129999961
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.09709792631212621,
+      "val_macro_f1": 0.8765196615856947,
+      "train_time_s": 31.065660399999615,
+      "val_time_s": 28.218338500000755
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.06683298774063587,
+      "val_macro_f1": 0.8984494839874902,
+      "train_time_s": 30.605426800000714,
+      "val_time_s": 27.40339159999894
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.045446088990817465,
+      "val_macro_f1": 0.8933022132913142,
+      "train_time_s": 31.0411325999994,
+      "val_time_s": 27.271678000000975
+    }
+  ],
+  "final": {
+    "train_loss": 0.045446088990817465,
+    "val_macro_f1": 0.8933022132913142
+  },
+  "train_time_s": 247.92818520000037,
+  "total_time_s": 467.7803877999995,
+  "val_logits_file": "val_logits.npy",
+  "val_logits_shape": [
+    1498,
+    6
+  ]
+}
